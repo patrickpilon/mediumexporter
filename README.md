@@ -3,7 +3,7 @@
 
 # Medium Exporter
 
-Export your stories published on medium.com to markdown.
+Export your stories and bookmarks from medium.com to markdown.
 
 ## Usage
 
@@ -19,6 +19,19 @@ Export your stories published on medium.com to markdown.
 If not output directory is specified, images and content will be downloaded into `/content`
 
     ./index.js https://medium.com/@PatrickHeneise/malaysia-16be98ab673e
+
+## Export bookmarks from your reading list
+
+First, export your data from Medium:
+
+1. Go to Medium Settings → Account
+2. Click "Download your information"
+3. Wait for the email with your export
+4. Extract the .zip file
+
+Then export your bookmarked articles:
+
+    ./index.js -B /path/to/medium-export -O content/bookmarks --frontmatter
 
 ## programmatic example
 
@@ -36,3 +49,11 @@ If not output directory is specified, images and content will be downloaded into
 
     const exporter = require('./index')
     exporter.getFeed('https://medium.com/feed/@xdamman', { output: 'content' })
+
+### export bookmarks
+
+    const exporter = require('./index')
+    exporter.getBookmarks('/path/to/medium-export', {
+      output: 'content/bookmarks',
+      frontmatter: true
+    })
